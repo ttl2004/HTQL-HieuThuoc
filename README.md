@@ -11,7 +11,7 @@ Repo quản lý tiến độ và lưu minh chứng (evidence) hằng tuần củ
 | [pharmacy-management-admin-frontend](https://github.com/blueT52Hz/pharmacy-management-admin-frontend) | Frontend trang quản trị |
 | [pharmacy-rag](https://github.com/blueT52Hz/pharmacy-rag) | RAG hỏi đáp thông tin thuốc |
 | [drug-interaction-ddinter](https://github.com/blueT52Hz/drug-interaction-ddinter) | Cảnh báo tương tác thuốc  |
-| [OCR-Baseline](https://github.com/ttl2004/OCR-Baseline) | OCR + LLM trích xuất thông tin từ ảnh bao bì / tờ hướng dẫn sử dụng thuốc |
+| [pharmacy-ocr](https://github.com/ttl2004/pharmacy-ocr) | OCR + LLM trích xuất thông tin từ ảnh bao bì / tờ hướng dẫn sử dụng thuốc |
 
 
 

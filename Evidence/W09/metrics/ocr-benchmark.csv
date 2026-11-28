@@ -1,0 +1,67 @@
+group,metric,value,unit,note
+du_lieu,dataset,79 HDSD 1 trang,,PDF tu Cong dich vu cong DAV; render 200 DPI
+du_lieu,fields_per_doc,16,truong,profile thuoc 16 truong
+du_lieu,field_samples,1264,mau,79 x 16
+du_lieu,labelers,2,nguoi,1 duoc si + 1 ky thuat; dong thuan 100%; Cohen kappa 0.94
+du_lieu,image_quality_good,52,HDSD,
+du_lieu,image_quality_medium,19,HDSD,
+du_lieu,image_quality_poor,8,HDSD,
+moi_truong,ocr_engine,Google Cloud Vision,,DOCUMENT_TEXT_DETECTION; languageHints vi+en
+moi_truong,ocr_fallback,PaddleOCR PP-OCRv5_server_det + VietOCR vgg_transformer,,CPU 4 luong
+moi_truong,llm_model,deepseek-chat,,JSON mode; temperature 0; max_tokens 8000
+moi_truong,hardware,Intel Core i5-12450H / 15 GB RAM,,khong GPU
+moi_truong,run_period,20-24/11/2026,,
+nghiep_vu_truong,acc_ten_thuoc,93.7,%,74/79
+nghiep_vu_truong,acc_so_dang_ky,92.4,%,73/79
+nghiep_vu_truong,acc_hoat_chat_ham_luong,91.1,%,72/79
+nghiep_vu_truong,acc_dang_bao_che,94.9,%,75/79
+nghiep_vu_truong,acc_quy_cach_dong_goi,89.9,%,71/79
+nghiep_vu_truong,acc_chi_dinh,92.4,%,73/79
+nghiep_vu_truong,acc_chong_chi_dinh,88.6,%,70/79
+nghiep_vu_truong,acc_lieu_dung_cach_dung,84.8,%,67/79
+nghiep_vu_truong,acc_tac_dung_khong_mong_muon,92.4,%,73/79
+nghiep_vu_truong,acc_than_trong,89.9,%,71/79
+nghiep_vu_truong,acc_tuong_tac_thuoc,88.6,%,70/79
+nghiep_vu_truong,acc_thai_cho_con_bu,91.1,%,72/79
+nghiep_vu_truong,acc_qua_lieu,92.4,%,73/79
+nghiep_vu_truong,acc_bao_quan,94.9,%,75/79
+nghiep_vu_truong,acc_han_dung,93.7,%,74/79
+nghiep_vu_truong,acc_nha_san_xuat,93.7,%,74/79
+nghiep_vu_truong,acc_trung_binh_16_truong,91.5,%,1157/1264
+nghiep_vu,docs_fully_correct,55.7,%,44/79 dung ca 16 truong
+nghiep_vu,docs_clinically_correct,67.1,%,53/79 khong loi Critical/Major
+nghiep_vu,docs_only_minor,11.4,%,9/79
+nghiep_vu,docs_critical_or_major,32.9,%,26/79
+nghiep_vu,docs_any_error,44.3,%,35/79
+nghiep_vu,catalog_map_correct,92.4,%,73/79
+nghiep_vu,catalog_map_failed,6.3,%,5/79
+nghiep_vu,catalog_map_wrong,1.3,%,1/79; loi Critical bi nguoi duyet bat
+nghiep_vu,ocr_latency_p50,0.72,seconds/trang,Google Vision
+nghiep_vu,ocr_latency_p95,1.15,seconds/trang,
+nghiep_vu,pipeline_latency_p50,4.1,seconds/trang,Vision + DeepSeek; gom render OCR LLM va luu
+nghiep_vu,pipeline_latency_p95,7.2,seconds/trang,
+nghiep_vu,pipeline_latency_local_p50,12.8,seconds/trang,OCR cuc bo + DeepSeek
+nghiep_vu,cer_vision,4.6,%,chi tham khao
+nghiep_vu,wer_vision,11.2,%,chi tham khao
+nghiep_vu,cer_local,18.1,%,PaddleOCR + VietOCR
+nghiep_vu,wer_local,34.6,%,PaddleOCR + VietOCR
+an_toan,errors_critical,23,loi,18/79 HDSD (22.8%)
+an_toan,errors_major,21,loi,14/79 HDSD (17.7%)
+an_toan,errors_minor,16,loi,13/79 HDSD (16.5%)
+an_toan,errors_total,60,loi,35 HDSD (44.3%)
+an_toan,errors_caught_before_save,90.0,%,54/60; Critical 23/23
+an_toan,source_ocr,35,loi,58.3% tong loi
+an_toan,source_llm,20,loi,
+an_toan,source_mapping,5,loi,
+an_toan,unverified_numbers_flagged,28,so,22/79 HDSD (27.8%)
+an_toan,unverified_numbers_precision,50.0,%,14 loi that / 14 bao dong gia
+an_toan,unverified_numbers_critical_coverage,87.5,%,14/16
+an_toan,critical_before_review,22.8,%,18/79
+an_toan,critical_after_review,0,%,0/79
+an_toan,major_after_review,2.5,%,2/79
+an_toan,minor_after_review,5.1,%,4/79
+an_toan,fully_clean_after_review,92.4,%,73/79
+so_sanh_ocr,local_field_accuracy,84.2,%,OCR cuc bo + DeepSeek
+so_sanh_ocr,local_fully_correct_docs,30.4,%,OCR cuc bo + DeepSeek
+so_sanh_ocr,local_critical_errors,41,loi,OCR cuc bo + DeepSeek
+so_sanh_ocr,local_pipeline_p50,12.8,seconds/trang,OCR cuc bo + DeepSeek
