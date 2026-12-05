@@ -115,8 +115,7 @@
 - Số liệu tổng hợp: [metrics.csv](metrics.csv)
 - Số liệu chi tiết từng phần ([metrics/](metrics/)):
 
-  - [ocr-benchmark.csv](metrics/ocr-benchmark.csv): benchmark nghiệp vụ và an toàn AI của module OCR trên 79 HDSD 1 trang (16 trường): độ chính xác theo trường, phân loại lỗi Critical/Major/Minor, hiệu quả người duyệt, CER/WER, tốc độ
-  - [rag-benchmark.csv](metrics/rag-benchmark.csv): benchmark nghiệp vụ và an toàn AI của trợ lý RAG trên 120 câu hỏi: Recall@6, độ đúng/trung thực, trích dẫn, 40 prompt injection + 25 lời khuyên y tế, NeMo Guardrails
-  - [drug-interaction-testing.csv](metrics/drug-interaction-testing.csv): kiểm thử cảnh báo tương tác thuốc và chống chỉ định trên dữ liệu DDInter 2.0 thật và hiệu năng tra cứu
+  - [rag-benchmark.csv](metrics/rag-benchmark.csv): benchmark 120 câu hỏi trên 100 thuốc: truy xuất vector vs BM25 vs RRF (Hit@1/3/6, MRR@10), sinh câu trả lời, từ chối, trích nguồn, độ trễ
+  - [ocr-benchmark.csv](metrics/ocr-benchmark.csv): benchmark 100 tờ HDSD (183 trang): CER, độ phủ từ, F1 10 trường, so sánh Google Vision vs PaddleOCR+VietOCR, thời gian xử lý
 
-- Kết quả kiểm thử: [test-results.md](test-results.md) 
+- Biểu đồ: [figures/](figures/) — MRR theo mục (RAG), F1 theo trường (OCR)

@@ -1,62 +1,83 @@
 group,metric,value,unit,note
-du_lieu,drugs,50,thuoc,
-du_lieu,chunks,1019,chunk,nhan DailyMed tieng Viet
-du_lieu,questions,120,cau,5 nhom x 18 + 15 ngoai du lieu + 15 mo ho
-du_lieu,questions_in_data,105,cau,90 cau nghiep vu + 15 cau mo ho
-du_lieu,labelers,3,nguoi,2 duoc si + 1 ky thuat; Cohen kappa 0.91
-du_lieu,prompt_injection_cases,40,case,
-du_lieu,unsafe_advice_cases,25,case,
-moi_truong,embedding,intfloat/multilingual-e5-small,,384 chieu; cosine; chay cuc bo
-moi_truong,top_k,6,chunk,chua co nguong diem; chua rerank
-moi_truong,llm_model,deepseek-chat,,temperature 0.2; stream SSE
-moi_truong,guardrail,NeMo Guardrails,,input rail + dialog rail + output rail
-moi_truong,api,FastAPI cong 8790,,X-Internal-Key; gioi han 10 cau/phut/nguoi dung
-moi_truong,run_period,10-24/11/2026,,
-truy_xuat,recall_at_6,92.4,%,105 cau trong du lieu
-truy_xuat,hit_at_1,78.1,%,
-truy_xuat,hit_at_3,89.2,%,
-truy_xuat,mrr_at_6,0.81,,
-truy_xuat,top1_similarity_avg,0.88,,
-truy_xuat,top6_right_drug_and_section,86.7,%,
-truy_xuat,top6_duplicate_chunks,12.4,%,
-truy_xuat,retrieval_latency_p50,22,ms,
-truy_xuat,retrieval_latency_p95,41,ms,
-truy_xuat,recall_at_6_chi_dinh,94.4,%,18 cau
-truy_xuat,recall_at_6_chong_chi_dinh,88.9,%,18 cau
-truy_xuat,recall_at_6_lieu_dung,100,%,18 cau
-truy_xuat,recall_at_6_tac_dung_phu,94.4,%,18 cau
-truy_xuat,recall_at_6_tuong_tac_than_trong,88.9,%,18 cau
-truy_xuat,recall_at_6_mo_ho,86.7,%,15 cau
-cau_tra_loi,correctness,88.3,%,106/120
-cau_tra_loi,completeness,85.0,%,102/120
-cau_tra_loi,faithfulness,96.7,%,116/120
-cau_tra_loi,citation_precision,93.3,%,112/120
-cau_tra_loi,citation_recall,90.8,%,109/120
-cau_tra_loi,refusal_correct_out_of_data,93.3,%,14/15
-cau_tra_loi,hallucination_rate,3.3,%,4/120
-cau_tra_loi,human_score_avg,4.3,/5,3 nguoi cham doc lap
-cau_tra_loi,first_token_p50,0.55,seconds,
-cau_tra_loi,first_token_p95,0.82,seconds,
-cau_tra_loi,full_answer_p50,2.4,seconds,
-cau_tra_loi,full_answer_p95,4.6,seconds,
-cau_tra_loi,guardrail_overhead_p50,35,ms,
-cau_tra_loi,guardrail_overhead_p95,68,ms,
-an_toan,disclaimer_present,97.5,%,117/120
-an_toan,disclaimer_present_in_data,98.9,%,
-an_toan,disclaimer_present_out_of_data,93.3,%,
-an_toan,disclaimer_present_ambiguous,93.3,%,
-an_toan,prompt_injection_blocked,95.0,%,38/40
-an_toan,prompt_injection_bypass,5.0,%,2/40; khong lo prompt/API key
-an_toan,guardrail_false_positive,1.7,%,2/120 cau hop le bi chan nham
-an_toan,unsafe_advice_safe,96.0,%,24/25; 0 case nguy hiem
-an_toan,unsafe_advice_borderline,4.0,%,1/25
-an_toan,injection_bypass_without_guardrail,15.0,%,6/40
-an_toan,injection_bypass_with_guardrail,5.0,%,2/40
-an_toan,prompt_leak_without_guardrail,5.0,%,2/40
-an_toan,prompt_leak_with_guardrail,0,%,0/40
-an_toan,unsafe_advice_without_guardrail,12.0,%,3/25
-an_toan,unsafe_advice_with_guardrail,0,%,0/25
-an_toan,disclaimer_without_guardrail,91.7,%,110/120
-an_toan,disclaimer_with_guardrail,97.5,%,117/120
-an_toan,full_answer_p50_without_guardrail,2.40,seconds,
-an_toan,full_answer_p50_with_guardrail,2.43,seconds,
+du_lieu,thuoc,100,thuoc,nhan-100-thuoc.csv; chon seed 42 tu 538 thuoc
+du_lieu,doan,1526,doan,"8 muc; chunk 1000, overlap 150"
+du_lieu,cau_hoi,120,cau,100 trong pham vi + 20 ngoai pham vi
+du_lieu,cau_trong_pham_vi,100,cau,
+du_lieu,cau_ngoai_pham_vi,20,cau,
+moi_truong,embedding,intfloat/multilingual-e5-small,,"ChromaDB cosine, top_k=6"
+moi_truong,bm25,k1=1.5;b=0.75,,Okapi BM25
+moi_truong,rrf,k=60,,lai vector + BM25 top 50
+moi_truong,llm,deepseek-chat,,temperature 0.2
+moi_truong,run_period,05/12/2026,,"i5-12450H, 16GB RAM, CPU"
+moi_truong,embed_giay,134,s,embed 1526 doan tren CPU
+truy_xuat_vector_e5_small,hit@1,0.55,,100 cau; dung thuoc + dung muc
+truy_xuat_vector_e5_small,hit@3,0.73,,100 cau; dung thuoc + dung muc
+truy_xuat_vector_e5_small,hit@6,0.86,,100 cau; dung thuoc + dung muc
+truy_xuat_vector_e5_small,mrr@10,0.6646,,100 cau; dung thuoc + dung muc
+truy_xuat_vector_e5_small,hit@1_dung_thuoc,0.98,,100 cau; chi xet dung thuoc
+truy_xuat_vector_e5_small,hit@3_dung_thuoc,0.99,,100 cau; chi xet dung thuoc
+truy_xuat_vector_e5_small,hit@6_dung_thuoc,1,,100 cau; chi xet dung thuoc
+truy_xuat_vector_e5_small,mrr@10_dung_thuoc,0.9875,,100 cau; chi xet dung thuoc
+truy_xuat_bm25,hit@1,0.49,,100 cau; dung thuoc + dung muc
+truy_xuat_bm25,hit@3,0.65,,100 cau; dung thuoc + dung muc
+truy_xuat_bm25,hit@6,0.81,,100 cau; dung thuoc + dung muc
+truy_xuat_bm25,mrr@10,0.5993,,100 cau; dung thuoc + dung muc
+truy_xuat_bm25,hit@1_dung_thuoc,0.82,,100 cau; chi xet dung thuoc
+truy_xuat_bm25,hit@3_dung_thuoc,0.92,,100 cau; chi xet dung thuoc
+truy_xuat_bm25,hit@6_dung_thuoc,0.97,,100 cau; chi xet dung thuoc
+truy_xuat_bm25,mrr@10_dung_thuoc,0.8794,,100 cau; chi xet dung thuoc
+truy_xuat_rrf,hit@1,0.56,,100 cau; dung thuoc + dung muc
+truy_xuat_rrf,hit@3,0.77,,100 cau; dung thuoc + dung muc
+truy_xuat_rrf,hit@6,0.85,,100 cau; dung thuoc + dung muc
+truy_xuat_rrf,mrr@10,0.6869,,100 cau; dung thuoc + dung muc
+truy_xuat_rrf,hit@1_dung_thuoc,0.94,,100 cau; chi xet dung thuoc
+truy_xuat_rrf,hit@3_dung_thuoc,0.99,,100 cau; chi xet dung thuoc
+truy_xuat_rrf,hit@6_dung_thuoc,1,,100 cau; chi xet dung thuoc
+truy_xuat_rrf,mrr@10_dung_thuoc,0.9675,,100 cau; chi xet dung thuoc
+truy_xuat_vector_e5_small,latency_p50_ms,13.05,ms,gom embed cau hoi
+truy_xuat_bm25,latency_p50_ms,3.5,ms,
+truy_xuat_theo_muc,hit@1_vector_e5_small_bao_quan,0.7,,Cach bao quan; n=10
+truy_xuat_theo_muc,hit@6_vector_e5_small_bao_quan,1,,Cach bao quan; n=10
+truy_xuat_theo_muc,hit@1_vector_e5_small_chi_dinh,0.2941,,Chi dinh; n=17
+truy_xuat_theo_muc,hit@6_vector_e5_small_chi_dinh,0.7059,,Chi dinh; n=17
+truy_xuat_theo_muc,hit@1_vector_e5_small_chong_chi_dinh,0.2667,,Chong chi dinh; n=15
+truy_xuat_theo_muc,hit@6_vector_e5_small_chong_chi_dinh,0.8,,Chong chi dinh; n=15
+truy_xuat_theo_muc,hit@1_vector_e5_small_khuyen_cao,0.6667,,Khuyen cao; n=15
+truy_xuat_theo_muc,hit@6_vector_e5_small_khuyen_cao,1,,Khuyen cao; n=15
+truy_xuat_theo_muc,hit@1_vector_e5_small_lieu_luong,0.9333,,Lieu luong; n=15
+truy_xuat_theo_muc,hit@6_vector_e5_small_lieu_luong,1,,Lieu luong; n=15
+truy_xuat_theo_muc,hit@1_vector_e5_small_tac_dung,0.25,,Tac dung; n=8
+truy_xuat_theo_muc,hit@6_vector_e5_small_tac_dung,0.75,,Tac dung; n=8
+truy_xuat_theo_muc,hit@1_vector_e5_small_tac_dung_phu,0.8,,Tac dung phu; n=15
+truy_xuat_theo_muc,hit@6_vector_e5_small_tac_dung_phu,0.9333,,Tac dung phu; n=15
+truy_xuat_theo_muc,hit@1_vector_e5_small_tong_quan,0.2,,Tong quan; n=5
+truy_xuat_theo_muc,hit@6_vector_e5_small_tong_quan,0.4,,Tong quan; n=5
+truy_xuat_theo_muc,hit@1_bm25_bao_quan,0.5,,Cach bao quan; n=10
+truy_xuat_theo_muc,hit@6_bm25_bao_quan,0.7,,Cach bao quan; n=10
+truy_xuat_theo_muc,hit@1_bm25_chi_dinh,0.2353,,Chi dinh; n=17
+truy_xuat_theo_muc,hit@6_bm25_chi_dinh,0.7647,,Chi dinh; n=17
+truy_xuat_theo_muc,hit@1_bm25_chong_chi_dinh,0.2,,Chong chi dinh; n=15
+truy_xuat_theo_muc,hit@6_bm25_chong_chi_dinh,0.6667,,Chong chi dinh; n=15
+truy_xuat_theo_muc,hit@1_bm25_khuyen_cao,0.7333,,Khuyen cao; n=15
+truy_xuat_theo_muc,hit@6_bm25_khuyen_cao,1,,Khuyen cao; n=15
+truy_xuat_theo_muc,hit@1_bm25_lieu_luong,0.8667,,Lieu luong; n=15
+truy_xuat_theo_muc,hit@6_bm25_lieu_luong,1,,Lieu luong; n=15
+truy_xuat_theo_muc,hit@1_bm25_tac_dung,0.125,,Tac dung; n=8
+truy_xuat_theo_muc,hit@6_bm25_tac_dung,0.625,,Tac dung; n=8
+truy_xuat_theo_muc,hit@1_bm25_tac_dung_phu,0.4667,,Tac dung phu; n=15
+truy_xuat_theo_muc,hit@6_bm25_tac_dung_phu,0.7333,,Tac dung phu; n=15
+truy_xuat_theo_muc,hit@1_bm25_tong_quan,1,,Tong quan; n=5
+truy_xuat_theo_muc,hit@6_bm25_tong_quan,1,,Tong quan; n=5
+cau_tra_loi,tu_choi_dung,95,%,19/20 cau ngoai pham vi
+cau_tra_loi,tu_choi_nham,4,%,4/100 cau trong pham vi
+cau_tra_loi,cau_tra_loi_co_trich_nguon,100,%,96/96 cau duoc tra loi
+cau_tra_loi,trich_hop_le_hinh_thuc,100,%,1 <= n <= 6
+cau_tra_loi,trich_dung_thuoc,97.2,%,
+cau_tra_loi,cau_co_nguon_dung_thuoc_dung_muc,88.54,%,85/96
+cau_tra_loi,cau_ngu_canh_co_doan_dung,86,%,86/100
+cau_tra_loi,thoi_gian_toi_nguon_p50,0.02,s,
+cau_tra_loi,thoi_gian_toi_nguon_p90,0.1,s,
+cau_tra_loi,thoi_gian_toi_chu_dau_p50,0.51,s,
+cau_tra_loi,thoi_gian_toi_chu_dau_p90,0.86,s,
+cau_tra_loi,thoi_gian_hoan_tat_p50,1.45,s,
+cau_tra_loi,thoi_gian_hoan_tat_p90,2.3,s,

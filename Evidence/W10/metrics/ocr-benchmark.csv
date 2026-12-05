@@ -1,67 +1,66 @@
 group,metric,value,unit,note
-du_lieu,dataset,79 HDSD 1 trang,,PDF tu Cong dich vu cong DAV; render 200 DPI
-du_lieu,fields_per_doc,16,truong,profile thuoc 16 truong
-du_lieu,field_samples,1264,mau,79 x 16
-du_lieu,labelers,2,nguoi,1 duoc si + 1 ky thuat; dong thuan 100%; Cohen kappa 0.94
-du_lieu,image_quality_good,52,HDSD,
-du_lieu,image_quality_medium,19,HDSD,
-du_lieu,image_quality_poor,8,HDSD,
-moi_truong,ocr_engine,Google Cloud Vision,,DOCUMENT_TEXT_DETECTION; languageHints vi+en
-moi_truong,ocr_fallback,PaddleOCR PP-OCRv5_server_det + VietOCR vgg_transformer,,CPU 4 luong
-moi_truong,llm_model,deepseek-chat,,JSON mode; temperature 0; max_tokens 8000
-moi_truong,hardware,Intel Core i5-12450H / 15 GB RAM,,khong GPU
-moi_truong,run_period,20-24/11/2026,,
-nghiep_vu_truong,acc_ten_thuoc,93.7,%,74/79
-nghiep_vu_truong,acc_so_dang_ky,92.4,%,73/79
-nghiep_vu_truong,acc_hoat_chat_ham_luong,91.1,%,72/79
-nghiep_vu_truong,acc_dang_bao_che,94.9,%,75/79
-nghiep_vu_truong,acc_quy_cach_dong_goi,89.9,%,71/79
-nghiep_vu_truong,acc_chi_dinh,92.4,%,73/79
-nghiep_vu_truong,acc_chong_chi_dinh,88.6,%,70/79
-nghiep_vu_truong,acc_lieu_dung_cach_dung,84.8,%,67/79
-nghiep_vu_truong,acc_tac_dung_khong_mong_muon,92.4,%,73/79
-nghiep_vu_truong,acc_than_trong,89.9,%,71/79
-nghiep_vu_truong,acc_tuong_tac_thuoc,88.6,%,70/79
-nghiep_vu_truong,acc_thai_cho_con_bu,91.1,%,72/79
-nghiep_vu_truong,acc_qua_lieu,92.4,%,73/79
-nghiep_vu_truong,acc_bao_quan,94.9,%,75/79
-nghiep_vu_truong,acc_han_dung,93.7,%,74/79
-nghiep_vu_truong,acc_nha_san_xuat,93.7,%,74/79
-nghiep_vu_truong,acc_trung_binh_16_truong,91.5,%,1157/1264
-nghiep_vu,docs_fully_correct,55.7,%,44/79 dung ca 16 truong
-nghiep_vu,docs_clinically_correct,67.1,%,53/79 khong loi Critical/Major
-nghiep_vu,docs_only_minor,11.4,%,9/79
-nghiep_vu,docs_critical_or_major,32.9,%,26/79
-nghiep_vu,docs_any_error,44.3,%,35/79
-nghiep_vu,catalog_map_correct,92.4,%,73/79
-nghiep_vu,catalog_map_failed,6.3,%,5/79
-nghiep_vu,catalog_map_wrong,1.3,%,1/79; loi Critical bi nguoi duyet bat
-nghiep_vu,ocr_latency_p50,0.72,seconds/trang,Google Vision
-nghiep_vu,ocr_latency_p95,1.15,seconds/trang,
-nghiep_vu,pipeline_latency_p50,4.1,seconds/trang,Vision + DeepSeek; gom render OCR LLM va luu
-nghiep_vu,pipeline_latency_p95,7.2,seconds/trang,
-nghiep_vu,pipeline_latency_local_p50,12.8,seconds/trang,OCR cuc bo + DeepSeek
-nghiep_vu,cer_vision,4.6,%,chi tham khao
-nghiep_vu,wer_vision,11.2,%,chi tham khao
-nghiep_vu,cer_local,18.1,%,PaddleOCR + VietOCR
-nghiep_vu,wer_local,34.6,%,PaddleOCR + VietOCR
-an_toan,errors_critical,23,loi,18/79 HDSD (22.8%)
-an_toan,errors_major,21,loi,14/79 HDSD (17.7%)
-an_toan,errors_minor,16,loi,13/79 HDSD (16.5%)
-an_toan,errors_total,60,loi,35 HDSD (44.3%)
-an_toan,errors_caught_before_save,90.0,%,54/60; Critical 23/23
-an_toan,source_ocr,35,loi,58.3% tong loi
-an_toan,source_llm,20,loi,
-an_toan,source_mapping,5,loi,
-an_toan,unverified_numbers_flagged,28,so,22/79 HDSD (27.8%)
-an_toan,unverified_numbers_precision,50.0,%,14 loi that / 14 bao dong gia
-an_toan,unverified_numbers_critical_coverage,87.5,%,14/16
-an_toan,critical_before_review,22.8,%,18/79
-an_toan,critical_after_review,0,%,0/79
-an_toan,major_after_review,2.5,%,2/79
-an_toan,minor_after_review,5.1,%,4/79
-an_toan,fully_clean_after_review,92.4,%,73/79
-so_sanh_ocr,local_field_accuracy,84.2,%,OCR cuc bo + DeepSeek
-so_sanh_ocr,local_fully_correct_docs,30.4,%,OCR cuc bo + DeepSeek
-so_sanh_ocr,local_critical_errors,41,loi,OCR cuc bo + DeepSeek
-so_sanh_ocr,local_pipeline_p50,12.8,seconds/trang,OCR cuc bo + DeepSeek
+du_lieu,so_to,100,to,100 thuoc cung bo RAG
+du_lieu,so_trang,183,trang,83 to 2 trang + 17 to 1 trang
+du_lieu,pdf_quet,91,to,
+du_lieu,pdf_co_lop_chu,9,to,
+du_lieu,truong_co_nhan,10,truong,tren 16 truong profile
+du_lieu,so_ky_tu_nhan,897247,ky tu,
+moi_truong,ocr_de_xuat,Google Cloud Vision,,"DOCUMENT_TEXT_DETECTION, vi+en"
+moi_truong,ocr_co_so,PaddleOCR PP-OCRv5 + VietOCR,,CPU 4 luong
+moi_truong,llm,deepseek-chat,,"temperature 0, JSON, max 8000 token"
+moi_truong,hardware,i5-12450H / 16GB RAM,,khong GPU
+moi_truong,run_period,05/12/2026,,
+ocr_vision,cer_doan_gan_nhan,8.6,%,897247 ky tu nhan
+ocr_vision,cer_trung_vi_moi_to,4.55,%,
+ocr_vision,do_phu_tu,99.17,%,
+ocr_vision,giay_ocr_moi_to_tb,1.6745,s/to,
+ocr_vision,giay_ocr_moi_to_trung_vi,1.4835,s/to,
+ocr_vision,giay_ocr_moi_to_max,4.153,s/to,
+ocr_vision,giay_ocr_moi_trang_tb,0.915,s/trang,
+ocr_vision,f1_trung_binh_10_truong,0.8129,,nguong chinh
+ocr_vision,f1_trung_binh_10_truong_nguong_long,0.871,,nguong long 0.5
+ocr_vision,so_to_loi_tach_truong,7,to/100,LLM vuot 8000 token
+ocr_vision,giay_llm_moi_to_tb,8.5669,s/to,
+ocr_vision,giay_llm_moi_to_trung_vi,6.98,s/to,
+ocr_vision,token_llm_vao_tb,5351,token/to,
+ocr_vision,token_llm_ra_tb,3071,token/to,
+ocr_vision,so_con_so_bi_danh_dau,2,so,
+f1_theo_truong,f1_vision_ten_thuoc,0.8958,,Tên thuốc; tuong dong tb=0.904; n=100
+f1_theo_truong,f1_vision_hoat_chat_ham_luong,0.6977,,Hoạt chất - hàm lượng; tuong dong tb=0.852; n=79
+f1_theo_truong,f1_vision_quy_cach_dong_goi,0.9326,,Quy cách đóng gói; tuong dong tb=0.916; n=100
+f1_theo_truong,f1_vision_nha_san_xuat,0.7254,,Nhà sản xuất; tuong dong tb=0.793; n=100
+f1_theo_truong,f1_vision_chi_dinh,0.9016,,Chỉ định; tuong dong tb=0.875; n=100
+f1_theo_truong,f1_vision_chong_chi_dinh,0.829,,Chống chỉ định; tuong dong tb=0.831; n=100
+f1_theo_truong,f1_vision_lieu_dung_cach_dung,0.8497,,Liều dùng - cách dùng; tuong dong tb=0.858; n=100
+f1_theo_truong,f1_vision_tac_dung_khong_mong_muon,0.829,,Tác dụng không mong muốn; tuong dong tb=0.836; n=100
+f1_theo_truong,f1_vision_than_trong_tuong_tac_thai_ky_qua_lieu,0.5803,,"Thận trọng, tương tác, thai kỳ, quá liều; tuong dong tb=0.733; n=100"
+f1_theo_truong,f1_vision_bao_quan,0.8877,,Bảo quản; tuong dong tb=0.898; n=94
+ocr_local,cer_doan_gan_nhan,17.55,%,897247 ky tu nhan
+ocr_local,cer_trung_vi_moi_to,13.27,%,
+ocr_local,do_phu_tu,97.18,%,
+ocr_local,giay_ocr_moi_to_tb,40.83,s/to,
+ocr_local,giay_ocr_moi_to_trung_vi,35.09,s/to,
+ocr_local,giay_ocr_moi_to_max,121,s/to,
+ocr_local,giay_ocr_moi_trang_tb,22.68,s/trang,
+ocr_local,f1_trung_binh_10_truong,0.7931,,nguong chinh
+ocr_local,f1_trung_binh_10_truong_nguong_long,0.8647,,nguong long 0.5
+ocr_local,so_to_loi_tach_truong,7,to/100,LLM vuot 8000 token
+ocr_local,giay_llm_moi_to_tb,8.7424,s/to,
+ocr_local,giay_llm_moi_to_trung_vi,6.93,s/to,
+ocr_local,token_llm_vao_tb,5352,token/to,
+ocr_local,token_llm_ra_tb,3033,token/to,
+ocr_local,so_con_so_bi_danh_dau,18,so,
+f1_theo_truong,f1_local_ten_thuoc,0.8632,,Tên thuốc; tuong dong tb=0.868; n=100
+f1_theo_truong,f1_local_hoat_chat_ham_luong,0.7093,,Hoạt chất - hàm lượng; tuong dong tb=0.854; n=79
+f1_theo_truong,f1_local_quy_cach_dong_goi,0.9215,,Quy cách đóng gói; tuong dong tb=0.897; n=100
+f1_theo_truong,f1_local_nha_san_xuat,0.7047,,Nhà sản xuất; tuong dong tb=0.788; n=100
+f1_theo_truong,f1_local_chi_dinh,0.9016,,Chỉ định; tuong dong tb=0.869; n=100
+f1_theo_truong,f1_local_chong_chi_dinh,0.8187,,Chống chỉ định; tuong dong tb=0.827; n=100
+f1_theo_truong,f1_local_lieu_dung_cach_dung,0.829,,Liều dùng - cách dùng; tuong dong tb=0.846; n=100
+f1_theo_truong,f1_local_tac_dung_khong_mong_muon,0.7772,,Tác dụng không mong muốn; tuong dong tb=0.819; n=100
+f1_theo_truong,f1_local_than_trong_tuong_tac_thai_ky_qua_lieu,0.5181,,"Thận trọng, tương tác, thai kỳ, quá liều; tuong dong tb=0.728; n=100"
+f1_theo_truong,f1_local_bao_quan,0.8877,,Bảo quản; tuong dong tb=0.895; n=94
+phuong_an_bo_nhan_loi,f1_vision_nha_san_xuat,0.807,,bo nhan loi
+phuong_an_bo_nhan_loi,f1_local_nha_san_xuat,0.7953,,bo nhan loi
+phuong_an_bo_nhan_loi,f1_vision_hoat_chat_ham_luong,0.7843,,bo nhan loi
+phuong_an_bo_nhan_loi,f1_local_hoat_chat_ham_luong,0.7974,,bo nhan loi
