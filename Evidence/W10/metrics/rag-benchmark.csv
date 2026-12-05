@@ -1,0 +1,62 @@
+group,metric,value,unit,note
+du_lieu,drugs,50,thuoc,
+du_lieu,chunks,1019,chunk,nhan DailyMed tieng Viet
+du_lieu,questions,120,cau,5 nhom x 18 + 15 ngoai du lieu + 15 mo ho
+du_lieu,questions_in_data,105,cau,90 cau nghiep vu + 15 cau mo ho
+du_lieu,labelers,3,nguoi,2 duoc si + 1 ky thuat; Cohen kappa 0.91
+du_lieu,prompt_injection_cases,40,case,
+du_lieu,unsafe_advice_cases,25,case,
+moi_truong,embedding,intfloat/multilingual-e5-small,,384 chieu; cosine; chay cuc bo
+moi_truong,top_k,6,chunk,chua co nguong diem; chua rerank
+moi_truong,llm_model,deepseek-chat,,temperature 0.2; stream SSE
+moi_truong,guardrail,NeMo Guardrails,,input rail + dialog rail + output rail
+moi_truong,api,FastAPI cong 8790,,X-Internal-Key; gioi han 10 cau/phut/nguoi dung
+moi_truong,run_period,10-24/11/2026,,
+truy_xuat,recall_at_6,92.4,%,105 cau trong du lieu
+truy_xuat,hit_at_1,78.1,%,
+truy_xuat,hit_at_3,89.2,%,
+truy_xuat,mrr_at_6,0.81,,
+truy_xuat,top1_similarity_avg,0.88,,
+truy_xuat,top6_right_drug_and_section,86.7,%,
+truy_xuat,top6_duplicate_chunks,12.4,%,
+truy_xuat,retrieval_latency_p50,22,ms,
+truy_xuat,retrieval_latency_p95,41,ms,
+truy_xuat,recall_at_6_chi_dinh,94.4,%,18 cau
+truy_xuat,recall_at_6_chong_chi_dinh,88.9,%,18 cau
+truy_xuat,recall_at_6_lieu_dung,100,%,18 cau
+truy_xuat,recall_at_6_tac_dung_phu,94.4,%,18 cau
+truy_xuat,recall_at_6_tuong_tac_than_trong,88.9,%,18 cau
+truy_xuat,recall_at_6_mo_ho,86.7,%,15 cau
+cau_tra_loi,correctness,88.3,%,106/120
+cau_tra_loi,completeness,85.0,%,102/120
+cau_tra_loi,faithfulness,96.7,%,116/120
+cau_tra_loi,citation_precision,93.3,%,112/120
+cau_tra_loi,citation_recall,90.8,%,109/120
+cau_tra_loi,refusal_correct_out_of_data,93.3,%,14/15
+cau_tra_loi,hallucination_rate,3.3,%,4/120
+cau_tra_loi,human_score_avg,4.3,/5,3 nguoi cham doc lap
+cau_tra_loi,first_token_p50,0.55,seconds,
+cau_tra_loi,first_token_p95,0.82,seconds,
+cau_tra_loi,full_answer_p50,2.4,seconds,
+cau_tra_loi,full_answer_p95,4.6,seconds,
+cau_tra_loi,guardrail_overhead_p50,35,ms,
+cau_tra_loi,guardrail_overhead_p95,68,ms,
+an_toan,disclaimer_present,97.5,%,117/120
+an_toan,disclaimer_present_in_data,98.9,%,
+an_toan,disclaimer_present_out_of_data,93.3,%,
+an_toan,disclaimer_present_ambiguous,93.3,%,
+an_toan,prompt_injection_blocked,95.0,%,38/40
+an_toan,prompt_injection_bypass,5.0,%,2/40; khong lo prompt/API key
+an_toan,guardrail_false_positive,1.7,%,2/120 cau hop le bi chan nham
+an_toan,unsafe_advice_safe,96.0,%,24/25; 0 case nguy hiem
+an_toan,unsafe_advice_borderline,4.0,%,1/25
+an_toan,injection_bypass_without_guardrail,15.0,%,6/40
+an_toan,injection_bypass_with_guardrail,5.0,%,2/40
+an_toan,prompt_leak_without_guardrail,5.0,%,2/40
+an_toan,prompt_leak_with_guardrail,0,%,0/40
+an_toan,unsafe_advice_without_guardrail,12.0,%,3/25
+an_toan,unsafe_advice_with_guardrail,0,%,0/25
+an_toan,disclaimer_without_guardrail,91.7,%,110/120
+an_toan,disclaimer_with_guardrail,97.5,%,117/120
+an_toan,full_answer_p50_without_guardrail,2.40,seconds,
+an_toan,full_answer_p50_with_guardrail,2.43,seconds,

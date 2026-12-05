@@ -1,0 +1,4 @@
+part,repo,file,description
+OCR,pharmacy-ocr,metrics/ocr-benchmark.csv,"Benchmark 79 HDSD 1 trang: do chinh xac 16 truong, phan loai loi Critical/Major/Minor, hieu qua nguoi duyet, CER/WER, toc do"
+RAG,pharmacy-rag,metrics/rag-benchmark.csv,"Benchmark 120 cau hoi: Recall@6, do dung/trung thuc, trich dan, 40 prompt injection + 25 loi khuyen y te, NeMo Guardrails"
+Tuong tac thuoc,drug-interaction-ddinter,metrics/drug-interaction-testing.csv,"Kiem thu 73 case tren du lieu DDInter 2.0 that + 13 ca giao dien POS: tuong tac, trung hoat chat, chong chi dinh, API, hieu nang"
